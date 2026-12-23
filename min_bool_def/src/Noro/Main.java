@@ -2,6 +2,7 @@ package Noro;
 
 import java.util.Scanner;
 import java.util.Random;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -13,6 +14,7 @@ public class Main {
 
     public static void main(String[] args) {
 
+        Locale lc = new Locale("ru", "RU");
         Scanner scan = new Scanner(System.in);
         int n = 0; //poryadok funktsii
         int w = 0;
@@ -81,42 +83,42 @@ public class Main {
             {
                 mfs = minimize.neopredelyonnye_koeffitsienty(n, f);
                 System.out.printf("Минимальная функция, полученная методом неопределённых коэффициентов: " +
-                        "%s\n", mfs);
+                        "%s\n", minimize.dnf_to_string(mfs));
                 break;
             }
             case 2:
             {
                 mfs = minimize.Kvayn(n, f);
                 System.out.printf("Минимальная функция, полученная методом Квайна: " +
-                        "%s\n", mfs);
+                        "%s\n", minimize.dnf_to_string(mfs));
                 break;
             }
             case 3:
             {
                 mfs = minimize.Mak_Klasska(n, f);
                 System.out.printf("Минимальная функция, полученная методом Мак-Класски: " +
-                        "%s\n", mfs);
+                        "%s\n", minimize.dnf_to_string(mfs));
                 break;
             }
             case 4:
             {
                 mfs = minimize.Kvayn_Mak_Klasska(n, f);
                 System.out.printf("Минимальная функция, полученная методом Квайна-Мак-Класски: " +
-                        "%s\n", mfs);
+                        "%s\n", minimize.dnf_to_string(mfs));
                 break;
             }
             case 5:
             {
                 mfs = minimize.karty_Karno(n, f);
                 System.out.printf("Минимальная функция, полученная методом карт Карно: " +
-                        "%s\n", mfs);
+                        "%s\n", minimize.dnf_to_string(mfs));
                 break;
             }
             case 6:
             {
                 mfs = minimize.algebraicheskie_preobrazovaniya(n, f);
                 System.out.printf("Минимальная функция, полученная алгебраическими преобразованиями: " +
-                        "%s\n", mfs);
+                        "%s\n", minimize.dnf_to_string(mfs));
                 break;
             }
         }
